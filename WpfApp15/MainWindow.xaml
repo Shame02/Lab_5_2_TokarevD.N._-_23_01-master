@@ -1,0 +1,70 @@
+﻿<Window x:Class="WpfApp15.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:wpfapp15="clr-namespace:WpfApp15" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        Title="Сравнение сортировок (многопоточность)" 
+        Height="550" 
+        Width="700">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Размер массива и кнопка генерации -->
+        <Label Grid.Row="0" Grid.Column="0" Content="Размер массива:" Margin="3"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding ArraySize, UpdateSourceTrigger=PropertyChanged}" Margin="3"/>
+        <Button Grid.Row="0" Grid.Column="2" Content="Сгенерировать" Command="{Binding GenerateArrayCommand}" Margin="3"/>
+
+        <!-- Переключатель между Thread и Task - без конвертеров -->
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="3">
+            <RadioButton x:Name="rbThread" Content="Использовать Thread" Margin="5" IsChecked="True"/>
+            <RadioButton x:Name="rbTask" Content="Использовать Task (async/await)" Margin="5"/>
+        </StackPanel>
+
+        <!-- Отображение исходного массива -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Text="{Binding OriginalArrayString}" Margin="3" TextWrapping="Wrap"/>
+
+        <!-- Кнопки запуска сортировок (Thread) -->
+        <StackPanel x:Name="spThreadButtons" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal">
+            <Button Content="Пузырьковая (Thread)" Command="{Binding BubbleSortThreadCommand}" Margin="3" Width="140"/>
+            <Button Content="Быстрая (Thread)" Command="{Binding QuickSortThreadCommand}" Margin="3" Width="140"/>
+            <Button Content="Вставками (Thread)" Command="{Binding InsertionSortThreadCommand}" Margin="3" Width="140"/>
+        </StackPanel>
+
+        <!-- Кнопки запуска сортировок (Task) -->
+        <StackPanel x:Name="spTaskButtons" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" Visibility="Collapsed">
+            <Button Content="Пузырьковая (Task)" Command="{Binding BubbleSortTaskCommand}" Margin="3" Width="140"/>
+            <Button Content="Быстрая (Task)" Command="{Binding QuickSortTaskCommand}" Margin="3" Width="140"/>
+            <Button Content="Вставками (Task)" Command="{Binding InsertionSortTaskCommand}" Margin="3" Width="140"/>
+        </StackPanel>
+
+        <!-- Результаты сортировок -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Text="{Binding BubbleSortResult}" Margin="3" TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" Text="{Binding QuickSortResult}" Margin="3" TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Text="{Binding InsertionSortResult}" Margin="3" TextWrapping="Wrap"/>
+
+        <!-- Общее число сравнений -->
+        <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Text="{Binding TotalComparisons}" Margin="3" FontWeight="Bold"/>
+
+        <!-- Информация -->
+        <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" 
+                   Text="При использовании Task кнопки автоматически блокируются на время выполнения" 
+                   Margin="3" FontStyle="Italic" Foreground="Gray"/>
+    </Grid>
+</Window>
